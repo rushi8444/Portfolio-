@@ -34,6 +34,7 @@
   align-items: center;
   padding-top: 1rem;
   position: relative;
+  z-index: 1000;
 }
 
 .logo { width: 70px; }
@@ -111,8 +112,8 @@ a { text-decoration: none; }
   border-top: 1px solid var(--gray);
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  left: -1.5rem;
+  right: -1.5rem;
   z-index: 100;
   box-shadow: 0 8px 24px rgba(0,0,0,0.12);
 }
@@ -288,7 +289,8 @@ a { text-decoration: none; }
 .project-card {
   width: 90%;
   height: 550px;
-  background-size: cover;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   background-position: center;
   position: relative;
   box-shadow: 0 0 40px #1f1f1f;
@@ -795,10 +797,10 @@ a { text-decoration: none; }
     text-align: center;
   }
 
-  .faded-text { font-size: clamp(2rem, 9vw, 5em); bottom: -6%; left: 50%; transform: translateX(-50%); }
+  .faded-text { display: none; }
   .hero-section-description { width: 100%; }
   .btn-pink { margin: 0 auto; }
-  .hero-section-right { display: none; }
+  .hero-section-right { display: block; padding-top: 2rem; }
 
   .skills-container {
     flex-direction: column;
