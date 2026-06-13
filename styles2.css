@@ -45,8 +45,16 @@
 }
 
 .logo-text {
-  margin-left: -1.2rem;
-  font-size: 28px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.5px;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+.logo-text:hover {
+  color: var(--bgOrange);
 }
 
 .nav-items {
@@ -206,14 +214,25 @@ a { text-decoration: none; }
 .btn-pink:hover::before { transform: scaleX(1); }
 .btn-pink:hover { border: solid 3px var(--bgOrange); color: black; }
 
-.hero-section-right { position: relative; flex-shrink: 0; }
+.hero-section-right { position: relative; flex-shrink: 0;  }
 .absolute { position: absolute; }
 
 .user-image {
-  padding: 2.5rem;
+  padding: 1.5rem;
   filter: grayscale(1);
   transition: all 1s;
   animation: scaleImage 5s linear infinite;
+  max-width: 450px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-image img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @keyframes scaleImage {
@@ -357,14 +376,34 @@ a { text-decoration: none; }
 
 .btn-project:hover { border: none; }
 
-.icon {
-  cursor: pointer;
+.btn-grp a, .btn-group a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  /* border-radius: 50%; */
+  /* background: rgba(232, 73, 73, 0.3); */
+  /* border: 2px solid white; */
   color: white;
-  font-size: 35px;
-  transition: all 0.4s;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
 }
 
-.icon:hover { color: var(--bgOrange); }
+.btn-grp a:hover, .btn-group a:hover {
+  /* background: var(--bgOrange); */
+  color: white;
+  transform: scale(1.1);
+}
+
+.icon {
+  cursor: pointer;
+  transition: all 0.4s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .project-card:hover .project-content { transform: scale(1.1); }
 
@@ -389,12 +428,13 @@ a { text-decoration: none; }
 }
 
 .skill-container-right {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   width: 50%;
   position: relative;
   gap: 2rem;
-  justify-content: center;
+  justify-items: center;
+  align-items: center;
 }
 
 .skill-fade-text {
