@@ -65,7 +65,7 @@
                     </div>
 
                     <div class="hero-section-right">
-                        <div class="absolute icons icon-dots">
+                        <!-- <div class="absolute icons icon-dots">
                             <img src="./images/userAsset/dots.png" alt="" />
                         </div>
                         <div class="absolute icons icon-cube">
@@ -75,11 +75,11 @@
                             <img src="./images/userAsset/circle.png" alt="" />
                         </div>
                         <div class="absolute icons icon-zigzag">
-                            <img src="./images/userAsset/zigzags.png" alt="" />
+                            <img src="./images/userAsset/zigzags.png" alt="" />wh
                         </div>
                         <div class="absolute icons icon-plus">
                             <img src="./images/userAsset/plus.png" alt="" />
-                        </div>
+                        </div> -->
                         <div class="user-image">
                             <img src="./images/userAsset/Profile.png" alt="" />
                         </div>
@@ -109,7 +109,7 @@
                         <h2 class="project-heading">StudyNotion</h2>
                         <p class="project-subHeading">A modern platform for learning and teaching online. </p>
                         <div class="btn-grp">
-                            <button class="btn-pink btn-project" href="https://github.com/rushi8444/Study-Notion">Read
+                            <button class="btn-pink btn-project" data-project="1">Read
                                 More</button>
                             <a href="https://github.com/rushi8444/Study-Notion" title="GitHubLink"><i
                                     class="fa-brands fa-github icon"></i></a>
@@ -133,7 +133,7 @@
                         <p class="project-sub-heading">Transform ideas into stunning visuals with AI-powered image
                             generation.</p>
                         <div class="btn-group">
-                            <button class="btn-pink btn-project">Read More</button>
+                            <button class="btn-pink btn-project" data-project="2">Read More</button>
                             <a href="https://github.com/rushi8444/Nano-Banana" title="GitHubLink"><i
                                     class="fa-brands fa-github icon"></i></a>
                             <a href="https://nano-banana-rsb.netlify.app/" title="Live Link"><i
@@ -157,7 +157,7 @@
                         <p class="project-sub-heading">A futuristic Web3 landing page built with immersive animations
                             and modern interactive design.</p>
                         <div class="btn-group">
-                            <button class="btn-pink btn-project">Read More</button>
+                            <button class="btn-pink btn-project" data-project="3">Read More</button>
                             <a href="https://github.com/rushi8444/apechainn" title="GitHubLink"><i
                                     class="fa-brands fa-github icon"></i></a>
                             <a href="https://apechainn.vercel.app/" title="Live Link"><i
@@ -181,7 +181,7 @@
                         <p class="project-sub-heading">A premium digital agency website featuring immersive animations,
                             smooth interactions,</br> and modern storytelling.</p>
                         <div class="btn-group">
-                            <button class="btn-pink btn-project">Read More</button>
+                            <button class="btn-pink btn-project" data-project="4">Read More</button>
                             <a href="https://github.com/rushi8444/Refokus-clone" title="GitHubLink"><i
                                     class="fa-brands fa-github icon"></i></a>
                             <a href="https://refokus-clone-rb.vercel.app/" title="Live Link"><i
@@ -275,11 +275,11 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="name">Your name</label>
-                                <input type="text" id="name" name="name" placeholder="Ashish " />
+                                <input type="text" id="name" name="name" placeholder="Enter your name" />
                             </div>
                             <div class="form-group">
                                 <label for="email">Email address</label>
-                                <input type="email" id="email" name="email" placeholder="ashish@example.com" />
+                                <input type="email" id="email" name="email" placeholder="Enter your email" />
                             </div>
                         </div>
                         <div class="form-group">
@@ -351,8 +351,54 @@
 
     </div><!-- end #wrapper -->
 
+    <!-- Project Modal -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalDescription" class="modal-description"></p>
+                <div class="modal-links">
+                    <a id="modalGithub" href="#" class="modal-link" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a id="modalLive" href="#" class="modal-link" target="_blank" style="display:none;">
+                        <i class="fa-solid fa-link"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script>
+        const projectData = {
+            1: {
+                title: "StudyNotion",
+                description: "A modern platform for learning and teaching online. StudyNotion is a comprehensive ed-tech solution built with the MERN stack, providing an interactive learning experience with course management, student enrollment, and instructor dashboards.",
+                github: "https://github.com/rushi8444/Study-Notion",
+                live: ""
+            },
+            2: {
+                title: "Nano Banana",
+                description: "Transform ideas into stunning visuals with AI-powered image generation. Nano Banana leverages cutting-edge AI technology to generate unique and creative images from text prompts, built with Next.js and modern web technologies.",
+                github: "https://github.com/rushi8444/Nano-Banana",
+                live: "https://nano-banana-rsb.netlify.app/"
+            },
+            3: {
+                title: "Apechain",
+                description: "A futuristic Web3 landing page built with immersive animations and modern interactive design. Apechain showcases the future of decentralized technology with smooth transitions, engaging visuals, and cutting-edge web design.",
+                github: "https://github.com/rushi8444/apechainn",
+                live: "https://apechainn.vercel.app/"
+            },
+            4: {
+                title: "Refokus",
+                description: "A premium digital agency website featuring immersive animations, smooth interactions, and modern storytelling. Refokus demonstrates professional web design with sophisticated animations and user experience focused on digital transformation.",
+                github: "https://github.com/rushi8444/Refokus-clone",
+                live: "https://refokus-clone-rb.vercel.app/"
+            }
+        };
+
         var typeData = new Typed(".role", {
             strings: ["Full Stack Developer", "Web Developer", "UI-UX Designer", "Backend Developer", "Coder"],
             loop: true,
@@ -373,6 +419,43 @@
                 hamburger.classList.remove('open');
                 mobileNav.classList.remove('open');
             });
+        });
+
+        // Project Modal
+        const modal = document.getElementById('projectModal');
+        const modalClose = document.getElementById('modalClose');
+        const projectButtons = document.querySelectorAll('.btn-project');
+
+        projectButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const projectId = button.getAttribute('data-project');
+                const project = projectData[projectId];
+
+                document.getElementById('modalTitle').textContent = project.title;
+                document.getElementById('modalDescription').textContent = project.description;
+                document.getElementById('modalGithub').href = project.github;
+
+                const liveLink = document.getElementById('modalLive');
+                if (project.live) {
+                    liveLink.href = project.live;
+                    liveLink.style.display = 'inline-flex';
+                } else {
+                    liveLink.style.display = 'none';
+                }
+
+                modal.classList.add('active');
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
         });
     </script>
 </body>
