@@ -417,9 +417,12 @@ a { text-decoration: none; }
 .project-card:hover .project-content { transform: scale(1.1); }
 
 #project1 { background-image: url(./images/projects/Project1.png); }
-#project2 { margin-left: 120px; background-image: url(./images/projects/Project2.png); }
+#project2 { background-image: url(./images/projects/Project2.png); }
 #project3 { background-image: url(./images/projects/Project3.png); }
-#project4 { margin-left: 120px; background-image: url(./images/projects/Project4.png); }
+#project4 { background-image: url(./images/projects/Project4.png); }
+.project-card:nth-child(even) { margin-left: 120px; }
+
+
 
 /* ─── SKILLS ─────────────────────────────────────── */
 .skills-container {
@@ -955,6 +958,7 @@ a { text-decoration: none; }
   .project-content-right { left: 0; right: 0; }
 
   .project-heading { font-size: 22px; }
+
   .project-subHeading,
   .project-sub-heading { width: 100%; font-size: 13px; }
   .project-skill { width: 28px; }
